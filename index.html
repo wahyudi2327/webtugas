@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi - Universitas Dehasen Bengkulu (SIA1)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fde8ef;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #3d1424;
+        }
+        .header-kampus {
+            background: linear-gradient(135deg, #ff7096, #ff477e);
+            color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(255, 71, 126, 0.25);
+        }
+        .logo-univ {
+            width: 86px;
+            height: 86px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        }
+        .info-card {
+            background-color: rgba(255, 255, 255, 0.92);
+            color: #3d1424;
+            border-radius: 12px;
+            min-width: 310px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+        .info-label {
+            color: #d63384;
+            font-weight: 600;
+            width: 115px;
+            display: inline-block;
+        }
+        .card-pink {
+            background-color: #fff9fb;
+            border: 1px solid #f7c6d7;
+            border-radius: 16px;
+            box-shadow: 0 5px 16px rgba(214, 51, 132, 0.08);
+        }
+        .btn-pink {
+            background-color: #e62e7a;
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        .btn-pink:hover {
+            background-color: #c2185b;
+            color: #ffffff;
+        }
+        .table-pink thead th {
+            background-color: #ff6b9d;
+            color: #ffffff;
+            font-weight: 600;
+            border-color: #ff85ae;
+            padding: 12px 10px;
+        }
+        .table-pink tbody td {
+            border-color: #f3d2de;
+            padding: 11px 10px;
+        }
+        .table-pink tbody tr:hover {
+            background-color: #fff0f5;
+        }
+        .btn-edit {
+            background-color: #f4b400;
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-edit:hover {
+            background-color: #db9f00;
+            color: #ffffff;
+        }
+        .btn-hapus {
+            background-color: #e53935;
+            color: #ffffff;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-hapus:hover {
+            background-color: #c62828;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-4">
+    <!-- Header Kampus & Identitas Mahasiswa -->
+    <div class="header-kampus p-4 mb-4 d-flex flex-column flex-lg-row align-items-center justify-content-between gap-4">
+        <div class="d-flex align-items-center flex-column flex-sm-row text-center text-sm-start">
+            <img id="tampilLogo" src="logo-dehasen.jpg" onerror="this.src='https://via.placeholder.com/86?text=UNIVED'" alt="Logo Universitas Dehasen Bengkulu" class="logo-univ me-sm-4 mb-3 mb-sm-0">
+            <div>
+                <div class="text-uppercase fw-bold fs-4 tracking-wide" style="letter-spacing: 0.5px;">PROGRAM STUDI SISTEM INFORMASI</div>
+                <div class="fs-5 fw-semibold mb-1" id="tampilUniv">Universitas Dehasen Bengkulu</div>
+                <div class="small opacity-95">Sistem Informasi Akademik &amp; Manajemen Perkuliahan (Kelas SIA1)</div>
+            </div>
+        </div>
+
+        <div class="info-card px-4 py-3" data-bs-toggle="modal" data-bs-target="#modalProfil" title="Klik untuk mengubah Nama, NIM, Kelas, Universitas, atau Logo">
+            <div class="mb-1"><span class="info-label">Nama:</span><strong id="tampilNama">Ayu Putriyani</strong></div>
+            <div class="mb-1"><span class="info-label">NIM:</span><span id="tampilNim">25030008</span></div>
+            <div class="mb-1"><span class="info-label">Kelas:</span><span id="tampilKelas">SIA1</span></div>
+            <div><span class="info-label">Tugas Kuliah:</span><span id="tampilTugas">CRUD Perkuliahan Sistem Informasi</span></div>
+        </div>
+    </div>
+
+    <!-- Card Tabel CRUD Mata Kuliah -->
+    <div class="card card-pink p-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3 gap-2">
+            <div>
+                <h4 class="fw-bold mb-1" style="color: #2b111a;">Daftar Mata Kuliah Sistem Informasi (Kelas SIA1)</h4>
+                <div class="text-muted small">
+                    Total SKS Diambil: <strong id="totalSks" style="color: #d63384;">18</strong> SKS | Kelas: <strong id="labelKelasBawah">SIA1</strong>
+                </div>
+            </div>
+            <button type="button" class="btn btn-pink shadow-sm" data-bs-toggle="modal" data-bs-target="#modalForm" onclick="bukaFormTambah()">
+                + Tambah Mata Kuliah
+            </button>
+        </div>
+
+        <div id="notif" class="alert alert-success d-none border-0 shadow-sm"></div>
+
+        <div class="table-responsive">
+            <table class="table table-hover table-pink align-middle bg-white mb-0">
+                <thead>
+                    <tr>
+                        <th width="60px" class="text-center">No</th>
+                        <th width="130px">Kode MK</th>
+                        <th>Nama Mata Kuliah</th>
+                        <th width="75px" class="text-center">SKS</th>
+                        <th>Dosen Pengampu</th>
+                        <th width="95px" class="text-center">Kelas</th>
+                        <th width="80px" class="text-center">W/P</th>
+                        <th width="165px" class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah / Edit Mata Kuliah -->
+<div class="modal fade" id="modalForm" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background-color: #fff9fb; border: 1px solid #f7c6d7;">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="modalTitle">Tambah Mata Kuliah</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formMK">
+                <div class="modal-body">
+                    <input type="hidden" id="editIndex">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Kode MK</label>
+                        <input type="text" id="kode_mk" class="form-control" placeholder="Contoh: P032417" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nama Mata Kuliah</label>
+                        <input type="text" id="nama_mk" class="form-control" placeholder="Contoh: Big Data" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">SKS</label>
+                        <input type="number" id="sks" class="form-control" min="1" max="6" placeholder="Contoh: 2" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Dosen Pengampu</label>
+                        <input type="text" id="dosen_pengampu" class="form-control" placeholder="Contoh: Achmad Fikri Sallaby, M.Kom" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Kelas</label>
+                        <input type="text" id="kelas" class="form-control" value="SIA1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">W/P</label>
+                        <input type="text" id="wp" class="form-control" value="W" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-pink">Simpan Data</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Edit Identitas & Logo Universitas -->
+<div class="modal fade" id="modalProfil" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background-color: #fff9fb; border: 1px solid #f7c6d7;">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Edit Identitas &amp; Logo Universitas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formProfil">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nama Universitas</label>
+                        <input type="text" id="inputUniv" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nama Mahasiswa</label>
+                        <input type="text" id="inputNama" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">NIM</label>
+                        <input type="text" id="inputNim" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Kelas</label>
+                        <input type="text" id="inputKelas" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tugas Kuliah</label>
+                        <input type="text" id="inputTugas" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Upload Logo Universitas</label>
+                        <input type="file" id="inputLogo" class="form-control" accept="image/*">
+                        <small class="text-muted">Opsional: pilih gambar logo baru dari komputer/HP Anda.</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-pink">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let dataMK = JSON.parse(localStorage.getItem('dataMK_Dehasen_SIA1')) || [
+        { kode_mk: 'P032417', nama_mk: 'Big Data', sks: 2, dosen_pengampu: 'Achmad Fikri Sallaby, M.Kom', kelas: 'SIA1', wp: 'W' },
+        { kode_mk: 'P032413', nama_mk: 'Jaringan Komputer', sks: 3, dosen_pengampu: 'KHAIRIL, S.Kom., M.Kom', kelas: 'SIA1', wp: 'W' },
+        { kode_mk: 'P032415', nama_mk: 'Kepemimpinan dan Manajemen Organisasi', sks: 3, dosen_pengampu: 'Deti Karmanita, S.Kom., M.Kom', kelas: 'SIA1', wp: 'W' },
+        { kode_mk: 'MKW2403', nama_mk: 'Kewarganegaraan', sks: 2, dosen_pengampu: 'Ferawati Royani, SH, MH', kelas: 'SIA1', wp: 'W' },
+        { kode_mk: 'F012403', nama_mk: 'Organisasi dan Arsitektur Komputer', sks: 3, dosen_pengampu: 'VENNY NOVITA SARI, M.KOM', kelas: 'SIA1', wp: 'W' },
+        { kode_mk: 'P032414', nama_mk: 'Pemrograman Berorientasi Objek', sks: 3, dosen_pengampu: 'Achmad Fikri Sallaby, M.Kom', kelas: 'SIA1', wp: 'W' },
+        { kode_mk: 'P032412', nama_mk: 'Sistem Informasi Manajemen', sks: 2, dosen_pengampu: 'Ricky Zulfiandry, M.Kom', kelas: 'SIA1', wp: 'W' },
+        { kode_mk: 'P032416', nama_mk: 'Transformasi Digital', sks: 2, dosen_pengampu: 'FERI HARI UTAMI, MM, M.KOM', kelas: 'SIA1', wp: 'W' }
+    ];
+
+    let profil = JSON.parse(localStorage.getItem('profil_Dehasen_SIA1')) || {
+        univ: 'Universitas Dehasen Bengkulu',
+        nama: 'Ayu Putriyani',
+        nim: '25030008',
+        kelas: 'SIA1',
+        tugas: 'CRUD Perkuliahan Sistem Informasi',
+        logo: 'logo-dehasen.jpg'
+    };
+
+    const modalForm = new bootstrap.Modal(document.getElementById('modalForm'));
+    const modalProfil = new bootstrap.Modal(document.getElementById('modalProfil'));
+
+    function renderProfil() {
+        document.getElementById('tampilUniv').textContent = profil.univ;
+        document.getElementById('tampilNama').textContent = profil.nama;
+        document.getElementById('tampilNim').textContent = profil.nim;
+        document.getElementById('tampilKelas').textContent = profil.kelas;
+        document.getElementById('tampilTugas').textContent = profil.tugas;
+        document.getElementById('tampilLogo').src = profil.logo;
+        document.getElementById('labelKelasBawah').textContent = profil.kelas;
+
+        document.getElementById('inputUniv').value = profil.univ;
+        document.getElementById('inputNama').value = profil.nama;
+        document.getElementById('inputNim').value = profil.nim;
+        document.getElementById('inputKelas').value = profil.kelas;
+        document.getElementById('inputTugas').value = profil.tugas;
+    }
+
+    function tampilkanNotif(pesan) {
+        const el = document.getElementById('notif');
+        el.textContent = pesan;
+        el.classList.remove('d-none');
+        setTimeout(() => el.classList.add('d-none'), 3000);
+    }
+
+    function renderTabel() {
+        const tbody = document.getElementById('tabelBody');
+        tbody.innerHTML = '';
+        let totalSks = 0;
+
+        if (dataMK.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Belum ada data mata kuliah. Klik "+ Tambah Mata Kuliah" untuk menambahkan.</td></tr>';
+            document.getElementById('totalSks').textContent = 0;
+            return;
+        }
+
+        dataMK.forEach((item, index) => {
+            totalSks += parseInt(item.sks, 10) || 0;
+            tbody.innerHTML += `
+                <tr>
+                    <td class="text-center">${index + 1}</td>
+                    <td>${item.kode_mk}</td>
+                    <td>${item.nama_mk}</td>
+                    <td class="text-center">${item.sks}</td>
+                    <td>${item.dosen_pengampu}</td>
+                    <td class="text-center">${item.kelas}</td>
+                    <td class="text-center">${item.wp}</td>
+                    <td class="text-center">
+                        <button type="button" class="btn btn-sm btn-edit me-1" onclick="bukaFormEdit(${index})"><i class="bi bi-pencil-square"></i> Edit</button>
+                        <button type="button" class="btn btn-sm btn-hapus" onclick="hapusData(${index})"><i class="bi bi-trash3"></i> Hapus</button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        document.getElementById('totalSks').textContent = totalSks;
+    }
+
+    function bukaFormTambah() {
+        document.getElementById('modalTitle').textContent = 'Tambah Mata Kuliah (SIA1)';
+        document.getElementById('editIndex').value = '';
+        document.getElementById('formMK').reset();
+        document.getElementById('kelas').value = profil.kelas || 'SIA1';
+        document.getElementById('wp').value = 'W';
+    }
+
+    function bukaFormEdit(index) {
+        const item = dataMK[index];
+        document.getElementById('modalTitle').textContent = 'Edit Mata Kuliah (SIA1)';
+        document.getElementById('editIndex').value = index;
+        document.getElementById('kode_mk').value = item.kode_mk;
+        document.getElementById('nama_mk').value = item.nama_mk;
+        document.getElementById('sks').value = item.sks;
+        document.getElementById('dosen_pengampu').value = item.dosen_pengampu;
+        document.getElementById('kelas').value = item.kelas;
+        document.getElementById('wp').value = item.wp;
+        modalForm.show();
+    }
+
+    function hapusData(index) {
+        if (confirm('Yakin ingin menghapus mata kuliah "' + dataMK[index].nama_mk + '"?')) {
+            dataMK.splice(index, 1);
+            localStorage.setItem('dataMK_Dehasen_SIA1', JSON.stringify(dataMK));
+            renderTabel();
+            tampilkanNotif('Data mata kuliah berhasil dihapus!');
+        }
+    }
+
+    document.getElementById('formMK').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const idx = document.getElementById('editIndex').value;
+        const baru = {
+            kode_mk: document.getElementById('kode_mk').value.trim(),
+            nama_mk: document.getElementById('nama_mk').value.trim(),
+            sks: parseInt(document.getElementById('sks').value, 10),
+            dosen_pengampu: document.getElementById('dosen_pengampu').value.trim(),
+            kelas: document.getElementById('kelas').value.trim(),
+            wp: document.getElementById('wp').value.trim()
+        };
+
+        if (idx === '') {
+            dataMK.push(baru);
+            tampilkanNotif('Data mata kuliah berhasil ditambahkan!');
+        } else {
+            dataMK[parseInt(idx, 10)] = baru;
+            tampilkanNotif('Data mata kuliah berhasil diperbarui!');
+        }
+
+        localStorage.setItem('dataMK_Dehasen_SIA1', JSON.stringify(dataMK));
+        renderTabel();
+        modalForm.hide();
+    });
+
+    document.getElementById('formProfil').addEventListener('submit', function(e) {
+        e.preventDefault();
+        profil.univ = document.getElementById('inputUniv').value.trim();
+        profil.nama = document.getElementById('inputNama').value.trim();
+        profil.nim = document.getElementById('inputNim').value.trim();
+        profil.kelas = document.getElementById('inputKelas').value.trim();
+        profil.tugas = document.getElementById('inputTugas').value.trim();
+
+        const file = document.getElementById('inputLogo').files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                profil.logo = event.target.result;
+                localStorage.setItem('profil_Dehasen_SIA1', JSON.stringify(profil));
+                renderProfil();
+                modalProfil.hide();
+                tampilkanNotif('Identitas dan logo universitas berhasil diperbarui!');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            localStorage.setItem('profil_Dehasen_SIA1', JSON.stringify(profil));
+            renderProfil();
+            modalProfil.hide();
+            tampilkanNotif('Identitas mahasiswa berhasil diperbarui!');
+        }
+    });
+
+    renderProfil();
+    renderTabel();
+</script>
+</body>
+</html>
